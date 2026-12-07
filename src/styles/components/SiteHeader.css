@@ -1,0 +1,73 @@
+/* ============================================================
+ * SiteHeader.css —— 仅服务于 src/components/SiteHeader.tsx
+ * 主头部：Logo + 搜索框 + 购物车
+ * ============================================================ */
+
+.site-header {
+  background-color: var(--color-bg-white);
+  box-shadow: var(--shadow-card);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.site-header__inner {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: var(--spacing-md);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+.site-header__logo {
+  font-size: var(--font-size-xxl);
+  font-weight: 700;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.site-header__search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.site-header__search-input {
+  flex: 1;
+  padding: 10px var(--spacing-md);
+  font-size: var(--font-size-base);
+}
+
+.site-header__search-btn {
+  padding: 0 var(--spacing-lg);
+  height: 100%;
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-size: var(--font-size-base);
+}
+
+.site-header__cart {
+  position: relative;
+  color: var(--color-primary);
+  font-size: var(--font-size-lg);
+  white-space: nowrap;
+}
+
+.site-header__cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background-color: var(--color-primary);
+  color: #fff;
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+}

@@ -1,0 +1,53 @@
+/* ============================================================
+ * ProductDetailPage.css —— 仅服务于 src/pages/ProductDetailPage.tsx
+ * 商品详情页：左图右信息 + 底部操作栏
+ * ============================================================ */
+
+.product-detail {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: var(--spacing-xl);
+  background-color: var(--color-bg-white);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.product-detail__gallery {
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+}
+
+.product-detail__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.product-detail__title {
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+}
+
+.product-detail__price {
+  font-size: var(--font-size-xxl);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.product-detail__actions {
+  margin-top: auto;
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+@media (max-width: 768px) {
+  .product-detail {
+    grid-template-columns: 1fr;
+  }
+}

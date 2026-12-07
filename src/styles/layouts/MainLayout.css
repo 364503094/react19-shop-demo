@@ -1,0 +1,15 @@
+/* ============================================================
+ * MainLayout.css —— 仅服务于 src/layouts/MainLayout.tsx
+ * 布局骨架：纵向 flex，main 撑满，让 Footer 沉底
+ * ============================================================ */
+
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.layout__main {
+  flex: 1; /* 撑满中间剩余空间，把 SiteFooter 顶到视口底部 */
+  padding: var(--spacing-md) 0;
+}

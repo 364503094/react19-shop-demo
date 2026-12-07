@@ -1,0 +1,32 @@
+/* ============================================================
+ * TopBar.css —— 仅服务于 src/components/TopBar.tsx
+ * 最顶部辅助条：登录/注册、订单、购物车、语言等
+ * 类名统一加组件前缀 topbar-，避免全局冲突
+ * ============================================================ */
+
+.topbar {
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-size: var(--font-size-xs);
+}
+
+.topbar__inner {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: var(--spacing-xs) var(--spacing-md);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-md);
+}
+
+.topbar__link {
+  color: var(--color-text-inverse);
+  opacity: 0.9;
+  transition: opacity 0.2s ease;
+}
+
+.topbar__link:hover {
+  opacity: 1;
+  text-decoration: underline;
+}

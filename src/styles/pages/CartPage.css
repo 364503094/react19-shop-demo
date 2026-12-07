@@ -1,0 +1,63 @@
+/* ============================================================
+ * CartPage.css —— 仅服务于 src/pages/CartPage.tsx
+ * 购物车页：商品列表 + 结算栏
+ * ============================================================ */
+
+.cart-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.cart-page__item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  background-color: var(--color-bg-white);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  box-shadow: var(--shadow-card);
+}
+
+.cart-page__item-thumb {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  flex-shrink: 0;
+}
+
+.cart-page__item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.cart-page__item-price {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.cart-page__checkout-bar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-lg);
+  background-color: var(--color-bg-white);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.cart-page__total {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+}
+
+.cart-page__total-price {
+  color: var(--color-primary);
+  font-size: var(--font-size-xl);
+}

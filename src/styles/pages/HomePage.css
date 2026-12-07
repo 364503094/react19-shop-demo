@@ -1,0 +1,74 @@
+/* ============================================================
+ * HomePage.css —— 仅服务于 src/pages/HomePage.tsx
+ * 首页：轮播、服务入口、分类、推荐商品等
+ * ============================================================ */
+
+.home-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.home-hero {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--spacing-md);
+}
+
+.home-hero__banner {
+  min-height: 320px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #ff8a65, var(--color-primary));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-xxl);
+}
+
+.home-hero__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.home-hero__promo {
+  flex: 1;
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-white);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+}
+
+.home-section__title {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  margin-bottom: var(--spacing-md);
+}
+
+.home-category-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--spacing-md);
+}
+
+.home-category-item {
+  background-color: var(--color-bg-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: var(--spacing-md);
+  text-align: center;
+  font-size: var(--font-size-sm);
+}
+
+@media (max-width: 768px) {
+  .home-hero {
+    grid-template-columns: 1fr;
+  }
+  .home-category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

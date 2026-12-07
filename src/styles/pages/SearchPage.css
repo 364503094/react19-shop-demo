@@ -1,0 +1,33 @@
+/* ============================================================
+ * SearchPage.css —— 仅服务于 src/pages/SearchPage.tsx
+ * 搜索结果页：筛选栏 + 商品网格
+ * ============================================================ */
+
+.search-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.search-page__result-count {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.search-page__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-md);
+}
+
+@media (max-width: 992px) {
+  .search-page__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .search-page__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

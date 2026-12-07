@@ -5,13 +5,13 @@ import SiteFooter from '../components/SiteFooter'
 
 export default function MainLayout() {
   return (
-    <>
+    <div className="layout">
       <TopBar />
       <SiteHeader />
-      <main className="container">
+      <main className="container layout__main">
         <Outlet />   {/* 匹配到的子页面会渲染在这里 */}
       </main>
       <SiteFooter />
-    </>
+   </div>
   )
 }

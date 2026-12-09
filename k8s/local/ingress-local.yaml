@@ -1,0 +1,25 @@
+# 可选：用 ingress-nginx 统一入口（先按教程装好 ingress-nginx 裸金属版）
+# 本地无域名时，用「节点IP:30080 + Host 头」访问，或在本机 hosts 绑定 shop.local
+#
+# 方式一（推荐新手）：直接用上面的 service-nodeport.yaml，访问 http://节点IP:30088，无需 Ingress。
+# 方式二：安装 ingress-nginx 后应用本文件，访问 http://192.168.158.11:30080/ （需带 Host: shop.local）
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: react19-shop-demo
+  namespace: shop-demo
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "10m"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: shop.local          # 本地域名；在访问机器的 hosts 里把 shop.local 指向 192.168.158.11
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: react19-shop-demo
+                port:
+                  number: 8888

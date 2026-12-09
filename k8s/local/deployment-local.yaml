@@ -1,0 +1,49 @@
+# 本地 3 节点 K8s 集群专用 Deployment（无镜像仓库，配合 docker save/ctr import 使用）
+# 适用：192.168.158.10(master) / .11(worker1) / .12(worker2)，K8s 1.37 + containerd
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: react19-shop-demo
+  namespace: shop-demo
+  labels:
+    app: react19-shop-demo
+spec:
+  replicas: 2                 # 两个副本，分别调度到 worker1 / worker2（master 默认有污点不跑业务）
+  selector:
+    matchLabels:
+      app: react19-shop-demo
+  template:
+    metadata:
+      labels:
+        app: react19-shop-demo
+    spec:
+      containers:
+        - name: web
+          # 镜像名:标签 必须与 docker build / docker save / ctr import 的完全一致
+          image: react19-shop-demo:v1
+          imagePullPolicy: IfNotPresent   # 本地已导入镜像，禁止去 Docker Hub 拉取
+          ports:
+            - name: http
+              containerPort: 8888          # 与 nginx.conf 的 listen 8888 一致
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "384Mi"
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8888
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8888
+            initialDelaySeconds: 10
+            periodSeconds: 20
+            failureThreshold: 3

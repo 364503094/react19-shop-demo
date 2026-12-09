@@ -1,5 +1,17 @@
-# Logs
-logs
+# ============================================================
+# react19-shop-demo .gitignore（Vite 模板 + K8s/Docker 增补）
+# 用法：覆盖到项目根目录 I:\StudyNotes\React19\code\react19-shop-demo\.gitignore
+# ============================================================
+
+# ---------- 依赖与构建产物 ----------
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.tsbuildinfo
+
+# ---------- 日志 ----------
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
@@ -7,18 +19,56 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
+# ---------- 环境变量与密钥 ----------
+# 本地环境变量文件（若含密码/密钥则不提交）；保留 .env.example 作为模板
+.env
+.env.*
+!.env.example
+# Vite 模板原有规则：忽略 .env.local 等本地覆盖文件
 *.local
 
-# Editor directories and files
+# ---------- Docker / 镜像导出产物 ----------
+# docker save 导出的镜像包（体积大，禁止提交到 GitHub）
+*.tar
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+# Docker Compose 本地覆盖文件（可能含本地镜像地址/密码）
+docker-compose.override.yml
+docker-compose.override.yaml
+
+# ---------- Kubernetes 本地 / 敏感文件 ----------
+# K8s Secret 清单（含镜像仓库密码、TLS 证书、数据库口令等）
+k8s/**/secret*.yaml
+k8s/**/secret*.yml
+k8s/**/*secret*.yaml
+k8s/**/*secret*.yml
+# 本地覆盖清单（可能含私有镜像地址、节点 IP、密码）
+k8s/**/*.local.yaml
+k8s/**/*.local.yml
+k8s/**/override*.yaml
+k8s/**/override*.yml
+# kubeconfig / 证书 / 私钥
+*.kubeconfig
+kubeconfig
+admin.conf
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# ---------- 编辑器 / 系统文件 ----------
 .vscode/*
 !.vscode/extensions.json
-.idea
+.idea/
 .DS_Store
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+
+# ---------- 临时文件 ----------
+*.tmp
+.vite-temp/

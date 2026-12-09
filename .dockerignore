@@ -1,0 +1,11 @@
+# 构建上下文排除项（注意：不要排除 nginx.conf / Dockerfile / package-lock.json）
+node_modules
+dist
+.git
+.github
+k8s
+*.log
+npm-debug.log*
+.DS_Store
+.vscode
+.idea

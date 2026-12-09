@@ -1,6 +1,5 @@
 /* ============================================================
- * SiteHeader.css —— 仅服务于 src/components/SiteHeader.tsx
- * 主头部：Logo + 搜索框 + 购物车
+ * SiteHeader.css —— 主头部 + SearchBar / HotKeywords / CartButton
  * ============================================================ */
 
 .site-header {
@@ -27,40 +26,58 @@
   white-space: nowrap;
 }
 
-.site-header__search {
+/* SearchBar 组件 */
+.search-bar {
   flex: 1;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   border: 2px solid var(--color-primary);
   border-radius: var(--radius-sm);
   overflow: hidden;
+  background: #fff;
 }
 
-.site-header__search-input {
+.search-bar__input {
   flex: 1;
+  min-width: 0;
   padding: 10px var(--spacing-md);
   font-size: var(--font-size-base);
+  border: none;
+  outline: none;
 }
 
-.site-header__search-btn {
+.search-bar__btn {
   padding: 0 var(--spacing-lg);
-  height: 100%;
   background-color: var(--color-primary);
   color: var(--color-text-inverse);
   font-size: var(--font-size-base);
-}
-
-.site-header__cart {
-  position: relative;
-  color: var(--color-primary);
-  font-size: var(--font-size-lg);
   white-space: nowrap;
 }
 
-.site-header__cart-badge {
+.search-bar__btn:hover {
+  background-color: var(--color-primary-hover);
+}
+
+/* CartButton 组件 */
+.cart-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-primary);
+  font-size: var(--font-size-lg);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.cart-button__icon {
+  font-size: 22px;
+}
+
+.cart-button__badge {
   position: absolute;
   top: -8px;
-  right: -12px;
+  right: -14px;
   min-width: 18px;
   height: 18px;
   padding: 0 4px;
@@ -70,4 +87,38 @@
   font-size: 11px;
   line-height: 18px;
   text-align: center;
+}
+
+/* HotKeywords 热搜词 */
+.hot-keywords {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing-md) var(--spacing-sm);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+}
+
+.hot-keywords__item {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+}
+
+.hot-keywords__item:hover {
+  color: var(--color-primary);
+}
+
+@media (max-width: 768px) {
+  .site-header__inner {
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+  }
+  .search-bar {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .cart-button__text {
+    display: none;
+  }
 }

@@ -12,7 +12,7 @@ export default function SiteFooter() {
           <a className="site-footer__link" href="/">联系客服</a>
           <a className="site-footer__link" href="/">售后服务</a>
         </div>
-        <div className="site-footer__copyright">© 2026 react19-shop-demo 学习项目</div>
+        <div className="site-footer__copyright">© 2026 react19-shop-demo 学习项目,Designed by TigerkinChiu</div>
       </div>
     </footer>
   )

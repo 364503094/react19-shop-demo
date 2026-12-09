@@ -1,6 +1,5 @@
 /* ============================================================
- * ProductDetailPage.css —— 仅服务于 src/pages/ProductDetailPage.tsx
- * 商品详情页：左图右信息 + 底部操作栏
+ * ProductDetailPage.css —— 商品详情页：左图右信息 + 操作栏
  * ============================================================ */
 
 .product-detail {
@@ -13,14 +12,24 @@
   box-shadow: var(--shadow-card);
 }
 
+.product-detail--missing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: 56px var(--spacing-md);
+}
+
 .product-detail__gallery {
   aspect-ratio: 1;
   border-radius: var(--radius-md);
-  background-color: var(--color-bg);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-text-secondary);
+}
+
+.product-detail__emoji {
+  font-size: 120px;
 }
 
 .product-detail__info {
@@ -32,12 +41,31 @@
 .product-detail__title {
   font-size: var(--font-size-xl);
   font-weight: 600;
+  line-height: 1.4;
 }
 
 .product-detail__price {
   font-size: var(--font-size-xxl);
   color: var(--color-primary);
   font-weight: 700;
+}
+
+.product-detail__origin {
+  color: var(--color-text-disabled);
+  text-decoration: line-through;
+  font-size: var(--font-size-sm);
+}
+
+.product-detail__meta {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.product-detail__qty {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  font-size: var(--font-size-sm);
 }
 
 .product-detail__actions {

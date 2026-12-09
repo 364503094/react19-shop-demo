@@ -5,10 +5,7 @@
  * 1. 所有 CSS 只在这里 @import 一次；
  * 2. main.tsx 只 import 这一个文件：import './styles/index.css'；
  * 3. 组件 / 页面 tsx 里【不要再】import 各自的 .css，避免重复；
- * 4. 顺序：reset → variables → global → layouts → components → pages，
- *    后面的文件可以覆盖前面的同名规则。
- *
- * 新增样式文件后，记得在下面对应分区补一行 @import。
+ * 4. 顺序：reset → variables → global → layouts → components → pages。
  * ============================================================ */
 
 /* 1. 全局基础 */
@@ -19,14 +16,16 @@
 /* 2. 布局（MainLayout 等） */
 @import './layouts/MainLayout.css';
 
-/* 3. 通用组件（TopBar / SiteHeader / SiteFooter ...） */
+/* 3. 通用组件（TopBar / SiteHeader / SiteFooter / ProductCard ...） */
 @import './components/TopBar.css';
 @import './components/SiteHeader.css';
 @import './components/SiteFooter.css';
+@import './components/ProductCard.css';
 
-/* 4. 页面（Home / Search / ProductDetail / Cart / NotFound ...） */
+/* 4. 页面（Home / Search / Category / ProductDetail / Cart / Login / NotFound） */
 @import './pages/HomePage.css';
 @import './pages/SearchPage.css';
 @import './pages/ProductDetailPage.css';
 @import './pages/CartPage.css';
+@import './pages/LoginPage.css';
 @import './pages/NotFoundPage.css';

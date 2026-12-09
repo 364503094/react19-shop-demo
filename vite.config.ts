@@ -10,5 +10,14 @@ export default defineConfig(({ mode }) => {
     // 本地开发、后续 K8s 构建默认 '/'
     base: env.VITE_BASE_PATH || '/',
     plugins: [react()],
+    server: {
+      port: 8888,        // npm run dev
+      strictPort: true,  // 端口被占直接报错，避免悄悄跳到 6667
+      open: true,
+    },
+    preview: {
+      port: 8888,        // npm run preview（本地预览 build 产物）
+      strictPort: true,
+    },
   }
 })

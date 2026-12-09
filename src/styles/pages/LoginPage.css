@@ -1,0 +1,61 @@
+/* ============================================================
+ * LoginPage.css —— 登录占位页
+ * ============================================================ */
+
+.login-page {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-lg) 0;
+}
+
+.login-card {
+  width: 360px;
+  max-width: 100%;
+  background-color: var(--color-bg-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: var(--spacing-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.login-card__title {
+  font-size: var(--font-size-xl);
+  text-align: center;
+}
+
+.login-card__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--font-size-sm);
+}
+
+.login-card__field input {
+  padding: 10px var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-base);
+}
+
+.login-card__field input:focus {
+  border-color: var(--color-primary);
+}
+
+.login-card__submit {
+  width: 100%;
+  padding: 11px;
+}
+
+.login-card__tip {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.login-card__tip a {
+  color: var(--color-primary);
+}

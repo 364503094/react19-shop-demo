@@ -1,10 +1,19 @@
+// src/components/TopBar.tsx
+import { Link } from 'react-router'
+
 export default function TopBar() {
   return (
     <div className="topbar">
       <div className="topbar__inner">
-        <a className="topbar__link" href="/login">登录</a>
-        <a className="topbar__link" href="/register">注册</a>
-        <a className="topbar__link" href="/cart">购物车</a>
+        <Link className="topbar__link" to="/login">
+          登录
+        </Link>
+        <Link className="topbar__link" to="/login">
+          注册
+        </Link>
+        <Link className="topbar__link" to="/cart">
+          购物车
+        </Link>
       </div>
     </div>
   )
